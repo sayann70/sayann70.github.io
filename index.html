@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayan Sarkar | About</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        body: ['Space Grotesk', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <script src="./script.js" defer></script>
+    
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <style>
+        body { 
+            background-color: #0a0a0a; 
+            color: #ffffff; 
+            overflow-x: hidden; 
+            font-family: 'Space Grotesk', sans-serif; 
+        }
+        
+        h1, h2, h3, .font-display { 
+            font-family: 'Syne', sans-serif; 
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        .project-row {
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        #canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -50;
+            filter: blur(3px) opacity(0.25);
+            pointer-events: none;
+            will-change: transform; 
+        }
+
+        .hero-animate { 
+            opacity: 0; 
+            transform: translateY(20px); 
+            will-change: transform, opacity;
+        }
+        
+        ::selection { background: #facc15; color: #000; }
+    </style>
+</head>
+<body class="font-body antialiased">
+
+    <nav id="center-nav" class="fixed top-7 left-0 right-0 z-50 flex justify-center hero-animate pointer-events-none">
+        <div class="flex gap-4 md:gap-8 px-4 md:px-8 py-3 bg-black/50 backdrop-blur-md border border-white/10 rounded-full shadow-lg items-center pointer-events-auto">
+            <a href="#home" class="text-xs md:text-sm font-medium text-gray-400 hover:text-yellow-400 transition">Home</a>
+            <a href="#about" class="text-xs md:text-sm font-medium text-gray-400 hover:text-yellow-400 transition">About</a>
+            <a href="#projects" class="text-xs md:text-sm font-medium text-gray-400 hover:text-yellow-400 transition">Projects</a>
+            <a href="random.html" class="text-xs md:text-sm font-medium text-gray-400 hover:text-yellow-400 transition">Gallery</a>
+            <a href="#contact" class="text-xs md:text-sm font-medium text-gray-400 hover:text-yellow-400 transition">Contact</a>
+        </div>
+    </nav>
+
+    <div id="corner-nav" class="fixed top-6 right-6 z-50 translate-x-24 opacity-0 pointer-events-none">
+        <div class="relative">
+            <button id="menu-btn" class="bg-black/50 backdrop-blur-md border border-white/10 p-3 rounded-full text-white hover:text-yellow-400 transition-colors shadow-lg z-50 relative">
+                <span id="icon-menu"><i data-lucide="menu" class="w-6 h-6"></i></span>
+                <span id="icon-close" class="hidden"><i data-lucide="x" class="w-6 h-6"></i></span>
+            </button>
+
+            <div id="dropdown-menu" class="absolute top-14 right-0 w-48 bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl p-2 shadow-2xl opacity-0 scale-95 origin-top-right pointer-events-none flex flex-col gap-1 transition-all">
+                <a href="#home" class="menu-link block px-4 py-2 rounded-lg text-sm text-gray-400 hover:bg-white/10 hover:text-yellow-400 transition">Home</a>
+                <a href="#about" class="menu-link block px-4 py-2 rounded-lg text-sm text-gray-400 hover:bg-white/10 hover:text-yellow-400 transition">About</a>
+                <a href="#projects" class="menu-link block px-4 py-2 rounded-lg text-sm text-gray-400 hover:bg-white/10 hover:text-yellow-400 transition">Projects</a>
+                <a href="random.html" class="menu-link block px-4 py-2 rounded-lg text-sm text-gray-400 hover:bg-white/10 hover:text-yellow-400 transition">Gallery</a>
+                <a href="#contact" class="menu-link block px-4 py-2 rounded-lg text-sm text-gray-400 hover:bg-white/10 hover:text-yellow-400 transition">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <section id="home" class="min-h-screen flex flex-col items-center justify-center text-center px-4 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-yellow-400/10 rounded-full blur-[100px] -z-10"></div>
+        <p id="language-text" class="text-yellow-400 text-xl mb-4 font-medium h-8">Hello</p>
+        <h1 class="text-6xl md:text-8xl font-display font-bold tracking-tighter uppercase mb-6">
+            i'm <span class="text-white">Sayan</span>
+        </h1>
+        <p class="text-white/60 text-lg max-w-md">
+            Currently A Psychology Student Who's Into Android Development & Much More Just For Fun.
+        </p>
+        <div class="absolute bottom-10 animate-bounce text-white/30 chevron-trigger">
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row gap-12 items-start">
+            <div class="w-full md:w-[15%] pt-2">
+                <h2 class="text-sm font-mono text-yellow-400 uppercase tracking-widest mb-4 md:mb-0">About </h2>
+            </div>
+            <div class="md:w-[85%]">
+                <div class="max-w-4xl">
+                    <p class="text-3xl md:text-5xl leading-tight font-display font-light text-white/90">
+                        I’m Sayan. A tech nerd currently pursuing a Bachelor’s in <span class="text-white font-medium border-b border-yellow-400">Psychology</span>.
+                    </p>
+                    <div class="mt-12 grid md:grid-cols-2 gap-10">
+                        <p class="text-gray-400 text-lg leading-relaxed">
+                             It seems like an unusual mix, but I believe understanding people is just as complex as debugging code. I love playing around with open source projects, AOSP, Python, & much more
+                        </p>
+                        <p class="text-gray-400 text-lg leading-relaxed">
+                            Apart from all this, I also have a passion for photography. Capturing moments and telling stories through images is something I deeply enjoy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+            <div class="w-full md:w-[15%] pt-2">
+                <h2 class="text-sm font-mono text-yellow-400 uppercase tracking-widest mb-4 md:mb-0">Projects</h2>
+            </div>
+
+            <div class="w-full md:w-[85%]">
+                <div class="flex flex-col max-w-4xl">
+                    <div class="project-row group py-8 md:py-12 flex flex-col md:flex-row justify-between gap-6">
+                        <div class="md:w-[30%]">
+                            <h3 class="text-2xl font-bold font-display text-white group-hover:text-yellow-400 transition-colors">Android Device Trees</h3>
+                            <div class="flex gap-3 mt-3 text-xs font-mono text-gray-500">
+                                </span> <span>Makefile</span> <span>/</span> <span>Shell</span>/<span>Git</span>/<span>Bash</span>
+                            </div>
+                        </div>
+                        <div class="md:w-[70%] flex flex-col justify-between">
+                            <p class="text-gray-400 leading-relaxed mb-6">
+                                Maintained and optimized open-source device trees for Xiaomi Redmi 6 & Note 11. Focused on stability, system performance, and kernel compatibility.
+                            </p>
+                            <a href="https://github.com/sayann70" target="_blank" class="inline-flex items-center gap-2 text-sm text-white font-medium hover:text-yellow-400 transition-colors w-max">
+                                View Source <i data-lucide="arrow-up-right" size="16"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-row group py-8 md:py-12 flex flex-col md:flex-row justify-between gap-6">
+                        <div class="md:w-[30%]">
+                            <h3 class="text-2xl font-bold font-display text-white group-hover:text-yellow-400 transition-colors">Project GlyphMotion</h3>
+                            <div class="flex gap-3 mt-3 text-xs font-mono text-gray-500">
+                                <span>Python</span> <span>/</span> <span>OpenCV</span>/<span>YOLO</span>
+                            </div>
+                        </div>
+                        <div class="md:w-[70%] flex flex-col justify-between">
+                            <p class="text-gray-400 leading-relaxed mb-6">
+                                Real-time video processing tool that tracks and marks objects. A computer vision experiment exploring motion tracking and object detection.
+                            </p>
+                            <a href="https://github.com/ProjectGlyphMotion" target="_blank" class="inline-flex items-center gap-2 text-sm text-white font-medium hover:text-yellow-400 transition-colors w-max">
+                                View Source <i data-lucide="arrow-up-right" size="16"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-row group py-8 md:py-12 flex flex-col md:flex-row justify-between gap-6">
+                        <div class="md:w-[30%]">
+                            <h3 class="text-2xl font-bold font-display text-white group-hover:text-yellow-400 transition-colors">SpotDeck</h3>
+                            <div class="flex gap-3 mt-3 text-xs font-mono text-gray-500">
+                                <span>Spotify API</span> <span>/</span> <span>HTML</span>/<span>Tailwind</span> <span>
+                            </div>
+                        </div>
+                        <div class="md:w-[70%] flex flex-col justify-between">
+                            <p class="text-gray-400 leading-relaxed mb-6">
+                                A sleek Spotify "Now Playing" display inspired by the discontinued Car Thing. Turns a spare phone or secondary monitor into a dedicated music dashboard with cool animations and media controls.
+                            </p>
+                            <a href="https://github.com/sayann70/SpotDeck" target="_blank" class="inline-flex items-center gap-2 text-sm text-white font-medium hover:text-yellow-400 transition-colors w-max">
+                                View Source <i data-lucide="arrow-up-right" size="16"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-row group py-8 md:py-12 flex flex-col md:flex-row justify-between gap-6">
+                        <div class="md:w-[30%]">
+                            <h3 class="text-2xl font-bold font-display text-white group-hover:text-yellow-400 transition-colors">Telegram Media Bot</h3>
+                            <div class="flex gap-3 mt-3 text-xs font-mono text-gray-500">
+                                <span>Python</span> <span>/</span> <span>yt-dlp</span>/<span>Telegram API</span>
+                            </div>
+                        </div>
+                        <div class="md:w-[70%] flex flex-col justify-between">
+                            <p class="text-gray-400 leading-relaxed mb-6">
+                                A Telegram Bot That Can Download Youtube Videos & Youtube Music In Different Forms & Reels At The Highest Quality Possible
+                            </p>
+                            <a href="https://github.com/sayann70/YT-Reels-BotTG-Public" target="_blank" class="inline-flex items-center gap-2 text-sm text-white font-medium hover:text-yellow-400 transition-colors w-max">
+                                View Source <i data-lucide="arrow-up-right" size="16"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="random" class="py-32 px-6 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row gap-12 items-start">
+            <div class="w-full md:w-[15%] pt-2">
+                <h2 class="text-sm font-mono text-yellow-400 uppercase tracking-widest mb-4 md:mb-0">Gallery</h2>
+            </div>
+
+            <div class="md:w-[85%] w-full">
+                <div class="group relative border border-white/10 rounded-2xl p-8 md:p-12 hover:border-white/20 transition-all duration-500">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+                        <div class="max-w-2xl">
+                            <div class="flex gap-3 mb-6 text-xs font-mono text-gray-500">
+                                <span>RAW</span> <span>/</span> <span>RANDOM</span> <span>/</span> <span>LIFE</span>
+                            </div>
+                            
+                            <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+                                The <span class="text-yellow-400 italic">Random</span> Side
+                            </h2>
+                            
+                            <p class="text-gray-400 text-lg leading-relaxed">
+                                Apart from all this, I also capture moments through my lens. 
+                            </p>
+                        </div>
+
+                        <a href="random.html" class="shrink-0 inline-flex items-center gap-2 px-6 py-3 border border-white/20 rounded-full text-sm font-medium text-white hover:bg-yellow-400 hover:text-black hover:border-yellow-400 transition-all duration-300">
+                            View Gallery <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="pt-24 pb-12 px-6 max-w-6xl mx-auto">
+        <div class="border-t border-white/10 pt-24 flex flex-col gap-12">
+            <div>
+                <h2 class="text-sm font-mono text-yellow-400 uppercase tracking-widest mb-8">Contact</h2>
+                <a href="mailto:anishsarkar509@gmail.com" class="text-3xl md:text-5xl font-display font-bold text-white hover:text-yellow-400 transition-colors block mb-4">
+                    Let's Talk
+                </a>
+                <p class="text-gray-500">anishsarkar509@gmail.com</p>
+            </div>
+            
+            <div class="flex flex-col items-start gap-8">
+                <div class="flex gap-6">
+                    <a href="https://linkedin.com/in/sayann70" target="_blank" class="text-gray-400 hover:text-white transition"><i data-lucide="linkedin"></i></a>
+                    <a href="https://github.com/sayann70" target="_blank" class="text-gray-400 hover:text-white transition"><i data-lucide="github"></i></a>
+                    <a href="https://x.com/ofcsayan" target="_blank" class="text-gray-400 hover:text-white transition"><i data-lucide="x"></i></a>
+                    <a href="https://t.me/sayann70" target="_blank" class="text-gray-400 hover:text-white transition"><i data-lucide="send"></i></a>
+                </div>
+
+                <div class="text-left">
+                    <p class="text-[10px] font-mono text-white/30 uppercase tracking-widest mb-2">Based in</p>
+                    <p class="text-sm text-gray-400">Kolkata, India</p>
+                    <div id="clock-container" class="opacity-0 translate-y-2 mt-1">
+                        <p id="live-time" class="tabular-nums font-mono text-yellow-400 text-sm uppercase">00:00:00 AM IST</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="mt-24 text-center md:text-middle text-white/40 text-xs font-mono">
+            <p>© Sayan Sarkar 2026.</p>
+            <p> Made With ❤️ & A Bit Of AI.Maybe? </p>
+        </footer>
+    </section>
+
+    <script>
+        lucide.createIcons();
+        gsap.registerPlugin(ScrollTrigger);
+
+        const tl = gsap.timeline();
+        tl.to(".hero-animate", {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: 0.1,
+            ease: "power3.out"
+        });
+
+        const centerNav = document.getElementById('center-nav');
+        const cornerNav = document.getElementById('corner-nav');
+        const menuBtn = document.getElementById('menu-btn');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconClose = document.getElementById('icon-close');
+        const menuLinks = document.querySelectorAll('.menu-link');
+        let isMenuOpen = false;
+
+        ScrollTrigger.create({
+            start: "100 top",
+            onEnter: () => {
+                gsap.to(centerNav, { y: -100, opacity: 0, duration: 0.4, pointerEvents: "none" });
+                gsap.to(cornerNav, { x: 0, opacity: 1, duration: 0.4, pointerEvents: "auto" });
+            },
+            onLeaveBack: () => {
+                gsap.to(centerNav, { y: 0, opacity: 1, duration: 0.4, pointerEvents: "auto" });
+                gsap.to(cornerNav, { x: 96, opacity: 0, duration: 0.4, pointerEvents: "none" });
+                if (isMenuOpen) toggleMenu();
+            }
+        });
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                iconMenu.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+                gsap.to(dropdownMenu, { scale: 1, opacity: 1, pointerEvents: "auto", duration: 0.2, ease: "power2.out" });
+            } else {
+                iconMenu.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+                gsap.to(dropdownMenu, { scale: 0.95, opacity: 0, pointerEvents: "none", duration: 0.2, ease: "power2.in" });
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        menuLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        gsap.to(".chevron-trigger", {
+            y: 10,
+            repeat: -1,
+            yoyo: true,
+            duration: 1.5,
+            ease: "power1.inOut"
+        });
+
+        const rows = document.querySelectorAll('.project-row');
+        rows.forEach(row => {
+            gsap.from(row, {
+                scrollTrigger: {
+                    trigger: row,
+                    start: "top 90%",
+                },
+                y: 30,
+                opacity: 0,
+                duration: 0.6,
+                ease: "power2.out"
+            });
+        });
+
+        function updateTime() {
+            const timeElement = document.getElementById('live-time');
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                timeZone: 'Asia/Kolkata',
+                hour12: true,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            timeElement.innerText = timeString + " IST";
+        }
+
+        gsap.to("#clock-container", {
+            scrollTrigger: {
+                trigger: "#contact",
+                start: "top 90%",
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power2.out"
+        });
+
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        const languages = ["HELLO", "नमस्ते", "নমস্কার", "BONJOUR", "HOLA"];
+        let currentIndex = 0;
+        const langElement = document.getElementById('language-text');
+        
+        setInterval(() => {
+            gsap.to(langElement, {
+                opacity: 0,
+                duration: 0.5, 
+                onComplete: () => {
+                    currentIndex = (currentIndex + 1) % languages.length;
+                    langElement.innerText = languages[currentIndex];
+                    gsap.to(langElement, { opacity: 1, duration: 0.5 });
+                }
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
