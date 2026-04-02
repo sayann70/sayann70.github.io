@@ -1,5 +1,6 @@
 import asyncio
 import os
+import telebot
 from dotenv import load_dotenv
 from telebot.async_telebot import AsyncTeleBot
 from github import Github, InputGitTreeElement
@@ -20,6 +21,7 @@ load_dotenv()
 TELEGRAM_TOKEN = os.getenv('TELEGRAM_TOKEN')
 GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
 ALLOWED_USER_IDS = [int(uid.strip()) for uid in os.getenv('ALLOWED_USER_IDS', '').split(',') if uid.strip()]
+TELEGRAM_CHANNEL_ID = os.getenv('TELEGRAM_CHANNEL_ID')
 
 # GITHUB REPO CONFIG
 REPO_NAME = 'sayann70/sayann70.github.io'
@@ -307,6 +309,14 @@ async def process_upload(message):
 
         logger.info(f"Successfully pushed commit to GitHub: {commit.html_url}")
         await update_progress(progress_msg, 100, "Deployment Triggered!")
+
+        if TELEGRAM_CHANNEL_ID:
+            try:
+                await bot.send_photo(TELEGRAM_CHANNEL_ID, io.BytesIO(data['file_data']), caption=caption)
+                logger.info(f"Photo posted to channel: {TELEGRAM_CHANNEL_ID}")
+            except Exception as e:
+                logger.warning(f"Failed to post to channel: {e}")
+
         del user_states[chat_id]
 
         success_text = (
@@ -314,12 +324,13 @@ async def process_upload(message):
             f"📝 Title: {caption}\n"
             f"🌍 Location: {data['location']}\n"
             f"⌚ Time: {upload_time}\n\n"
-            f"🔗 Commit Details:\n"
-            f"{commit.html_url}'>View Commit</a>\n\n"
-            f"🚀Site is rebuilding... check in ~60s."
+            f"🚀 Site is rebuilding... check in ~60s."
         )
 
-        await bot.edit_message_text(success_text, chat_id, progress_msg.message_id, disable_web_page_preview=True)
+        keyboard = telebot.types.InlineKeyboardMarkup()
+        keyboard.add(telebot.types.InlineKeyboardButton("🔗 View Commit", url=commit.html_url))
+
+        await bot.edit_message_text(success_text, chat_id, progress_msg.message_id, reply_markup=keyboard)
 
     except Exception as e:
         logger.error(f"GitHub Upload failed: {e}", exc_info=True)
