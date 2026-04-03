@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 820" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#08080a"/>
+      <stop offset="100%" stop-color="#101014"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <linearGradient id="green-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <marker id="arr-gold" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="7" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#facc15"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="7" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#a855f7"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="7" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="7" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="7" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#06b6d4"/>
+    </marker>
+    <filter id="glow-gold">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="820" fill="url(#bg)" rx="12"/>
+
+  <!-- Subtle grid dots -->
+  <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+    <circle cx="15" cy="15" r="0.5" fill="#ffffff" opacity="0.06"/>
+  </pattern>
+  <rect width="1100" height="820" fill="url(#dots)"/>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  TITLE                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <text x="550" y="36" text-anchor="middle" fill="#facc15" font-size="11" font-weight="700" letter-spacing="5" opacity="0.7">WORKFLOW</text>
+  <text x="550" y="60" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" letter-spacing="0.5">ofcsayan.in — How Everything Works</text>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  FLOW 1: VISITOR JOURNEY                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <rect x="30" y="85" width="1040" height="425" rx="10" fill="none" stroke="#facc1520" stroke-width="1"/>
+  <rect x="44" y="78" width="190" height="16" rx="4" fill="#08080a"/>
+  <text x="50" y="90" fill="#facc15" font-size="10" font-weight="700" letter-spacing="3">▸ VISITOR WORKFLOW</text>
+
+  <!-- Step 1: User opens site -->
+  <rect x="60" y="116" width="140" height="64" rx="8" fill="#facc15" filter="url(#shadow)"/>
+  <text x="130" y="143" text-anchor="middle" fill="#000" font-size="11" font-weight="800">👤 User visits</text>
+  <text x="130" y="160" text-anchor="middle" fill="#00000088" font-size="9" font-weight="600">ofcsayan.in</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="200" y1="148" x2="238" y2="148" stroke="#facc15" stroke-width="1.5" marker-end="url(#arr-gold)"/>
+
+  <!-- Step 2: index.html loads -->
+  <rect x="240" y="110" width="160" height="76" rx="8" fill="#1a1a1e" stroke="#facc15" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="320" y="134" text-anchor="middle" fill="#facc15" font-size="11" font-weight="700">index.html</text>
+  <text x="320" y="150" text-anchor="middle" fill="#888" font-size="9">Main portfolio loads</text>
+  <text x="320" y="165" text-anchor="middle" fill="#555" font-size="8">Tailwind · GSAP · Lucide</text>
+  <text x="320" y="177" text-anchor="middle" fill="#555" font-size="8">Syne + Space Grotesk</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="400" y1="148" x2="438" y2="148" stroke="#facc15" stroke-width="1.5" marker-end="url(#arr-gold)"/>
+
+  <!-- Step 3: Canvas BG -->
+  <rect x="440" y="116" width="140" height="64" rx="8" fill="#1a1a1e" stroke="#333" stroke-width="1" filter="url(#shadow)"/>
+  <text x="510" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🎨 Canvas BG</text>
+  <text x="510" y="156" text-anchor="middle" fill="#888" font-size="9">script.js renders</text>
+  <text x="510" y="170" text-anchor="middle" fill="#555" font-size="8">walking peeps on &lt;canvas&gt;</text>
+
+  <!-- Arrow 3→4 -->
+  <line x1="580" y1="148" x2="618" y2="148" stroke="#facc15" stroke-width="1.5" marker-end="url(#arr-gold)"/>
+
+  <!-- Step 4: Scroll sections -->
+  <rect x="620" y="110" width="160" height="76" rx="8" fill="#1a1a1e" stroke="#333" stroke-width="1" filter="url(#shadow)"/>
+  <text x="700" y="132" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">📜 Scroll Down</text>
+  <text x="700" y="149" text-anchor="middle" fill="#facc15" font-size="9" font-weight="600">Hero → About → Projects</text>
+  <text x="700" y="163" text-anchor="middle" fill="#888" font-size="8">ScrollTrigger reveals</text>
+  <text x="700" y="177" text-anchor="middle" fill="#888" font-size="8">sections + swaps navbar</text>
+
+  <!-- Arrow 4→5 -->
+  <line x1="780" y1="148" x2="818" y2="148" stroke="#facc15" stroke-width="1.5" marker-end="url(#arr-gold)"/>
+
+  <!-- Step 5: Gallery CTA -->
+  <rect x="820" y="116" width="140" height="64" rx="8" fill="#1a1a1e" stroke="#facc15" stroke-width="1.2" stroke-dasharray="5,3" filter="url(#shadow)"/>
+  <text x="890" y="140" text-anchor="middle" fill="#facc15" font-size="11" font-weight="700">🖼️ Gallery CTA</text>
+  <text x="890" y="157" text-anchor="middle" fill="#888" font-size="9">"The Random Side"</text>
+  <text x="890" y="170" text-anchor="middle" fill="#555" font-size="8">or Contact section</text>
+
+  <!-- Arrow 5→ down to random.html (user clicks gallery) -->
+  <path d="M 890 180 L 890 214 Q 890 224 880 224 L 258 224 Q 248 224 248 234 L 248 260" stroke="#a855f7" stroke-width="1.5" fill="none" marker-end="url(#arr-purple)"/>
+  <rect x="495" y="211" width="116" height="18" rx="9" fill="#0a0a0e" stroke="#a855f7" stroke-width="0.8"/>
+  <text x="553" y="224" text-anchor="middle" fill="#a855f7" font-size="9" font-weight="700">clicks "View Gallery"</text>
+
+  <!-- ── RANDOM.HTML WORKFLOW ── -->
+
+  <!-- Step 6: random.html loads -->
+  <rect x="168" y="262" width="160" height="76" rx="8" fill="#1a1a1e" stroke="#a855f7" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="248" y="286" text-anchor="middle" fill="#a855f7" font-size="11" font-weight="700">random.html</text>
+  <text x="248" y="302" text-anchor="middle" fill="#888" font-size="9">Gallery page loads</text>
+  <text x="248" y="316" text-anchor="middle" fill="#555" font-size="8">Film grain noise overlay</text>
+  <text x="248" y="328" text-anchor="middle" fill="#555" font-size="8">"Uncurated Moments" header</text>
+
+  <!-- Arrow 6→7 -->
+  <line x1="328" y1="300" x2="366" y2="300" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+  <!-- Step 7: fetch JSON -->
+  <rect x="368" y="270" width="160" height="60" rx="8" fill="#0d1117" stroke="#3b82f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="448" y="293" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">📦 fetch() JSON</text>
+  <text x="448" y="310" text-anchor="middle" fill="#888" font-size="9">Loads gallery-data.json</text>
+  <text x="448" y="323" text-anchor="middle" fill="#555" font-size="8">25 entries · url, title, location</text>
+
+  <!-- Arrow 7→8 -->
+  <line x1="528" y1="300" x2="566" y2="300" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+  <!-- Step 8: Render masonry -->
+  <rect x="568" y="270" width="160" height="60" rx="8" fill="#1a1a1e" stroke="#333" stroke-width="1" filter="url(#shadow)"/>
+  <text x="648" y="293" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🧱 Masonry Grid</text>
+  <text x="648" y="310" text-anchor="middle" fill="#888" font-size="9">CSS column-count layout</text>
+  <text x="648" y="323" text-anchor="middle" fill="#555" font-size="8">1 → 2 → 3 cols responsive</text>
+
+  <!-- Arrow 8→9 -->
+  <line x1="728" y1="300" x2="766" y2="300" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+  <!-- Step 9: Hover + Lightbox -->
+  <rect x="768" y="270" width="160" height="60" rx="8" fill="#1a1a1e" stroke="#333" stroke-width="1" filter="url(#shadow)"/>
+  <text x="848" y="293" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🔍 View Photo</text>
+  <text x="848" y="310" text-anchor="middle" fill="#888" font-size="9">Hover → overlay with info</text>
+  <text x="848" y="323" text-anchor="middle" fill="#555" font-size="8">Click → lightbox (Esc close)</text>
+
+  <!-- Back to main link -->
+  <rect x="950" y="278" width="80" height="44" rx="8" fill="#1a1a1e" stroke="#facc1540" stroke-width="1"/>
+  <text x="990" y="298" text-anchor="middle" fill="#facc15" font-size="9" font-weight="600">← Back</text>
+  <text x="990" y="312" text-anchor="middle" fill="#555" font-size="8">to index.html</text>
+  <line x1="928" y1="300" x2="948" y2="300" stroke="#facc1560" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arr-gold)"/>
+
+  <!-- Image loading from assets -->
+  <path d="M 648 330 L 648 365 Q 648 375 658 375 L 755 375" stroke="#3b82f650" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arr-blue)"/>
+  <rect x="757" y="360" width="190" height="40" rx="6" fill="#0d1117" stroke="#3b82f640" stroke-width="1"/>
+  <text x="852" y="378" text-anchor="middle" fill="#3b82f6" font-size="9" font-weight="600">assets/photography/</text>
+  <text x="852" y="392" text-anchor="middle" fill="#555" font-size="8">25 optimized JPEGs loaded via &lt;img&gt;</text>
+
+  <!-- Step labels flow -->
+  <g fill="#ffffff15" font-size="8" font-weight="800" text-anchor="middle">
+    <circle cx="130" cy="106" r="8" fill="#facc1520" stroke="#facc15" stroke-width="0.8"/>
+    <text x="130" y="109" fill="#facc15">1</text>
+    <circle cx="320" cy="106" r="8" fill="#facc1520" stroke="#facc15" stroke-width="0.8"/>
+    <text x="320" y="109" fill="#facc15">2</text>
+    <circle cx="510" cy="106" r="8" fill="#facc1520" stroke="#facc15" stroke-width="0.8"/>
+    <text x="510" y="109" fill="#facc15">3</text>
+    <circle cx="700" cy="106" r="8" fill="#facc1520" stroke="#facc15" stroke-width="0.8"/>
+    <text x="700" y="109" fill="#facc15">4</text>
+    <circle cx="890" cy="106" r="8" fill="#facc1520" stroke="#facc15" stroke-width="0.8"/>
+    <text x="890" y="109" fill="#facc15">5</text>
+
+    <circle cx="248" cy="258" r="8" fill="#a855f720" stroke="#a855f7" stroke-width="0.8"/>
+    <text x="248" y="261" fill="#a855f7">6</text>
+    <circle cx="448" cy="258" r="8" fill="#a855f720" stroke="#a855f7" stroke-width="0.8"/>
+    <text x="448" y="261" fill="#a855f7">7</text>
+    <circle cx="648" cy="258" r="8" fill="#a855f720" stroke="#a855f7" stroke-width="0.8"/>
+    <text x="648" y="261" fill="#a855f7">8</text>
+    <circle cx="848" cy="258" r="8" fill="#a855f720" stroke="#a855f7" stroke-width="0.8"/>
+    <text x="848" y="261" fill="#a855f7">9</text>
+  </g>
+
+  <!-- Decorative divider -->
+  <line x1="80" y1="440" x2="1020" y2="440" stroke="#ffffff08" stroke-width="1"/>
+  <rect x="478" y="430" width="144" height="20" rx="10" fill="#08080a" stroke="#22c55e30" stroke-width="1"/>
+  <text x="550" y="444" text-anchor="middle" fill="#22c55e" font-size="9" font-weight="700" letter-spacing="2">CONTENT PIPELINE</text>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  FLOW 2: BOT UPLOAD WORKFLOW                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <rect x="30" y="465" width="1040" height="340" rx="10" fill="none" stroke="#22c55e20" stroke-width="1"/>
+  <rect x="44" y="458" width="245" height="16" rx="4" fill="#08080a"/>
+  <text x="50" y="470" fill="#22c55e" font-size="10" font-weight="700" letter-spacing="3">▸ BOT UPLOAD WORKFLOW</text>
+
+  <!-- Step A: Owner sends photo -->
+  <rect x="60" y="500" width="150" height="68" rx="8" fill="#22c55e" filter="url(#shadow)"/>
+  <text x="135" y="525" text-anchor="middle" fill="#000" font-size="11" font-weight="800">📱 Send Photo</text>
+  <text x="135" y="542" text-anchor="middle" fill="#00000088" font-size="9" font-weight="600">via Telegram</text>
+  <text x="135" y="555" text-anchor="middle" fill="#00000066" font-size="8">(as document file)</text>
+
+  <!-- Arrow A→B -->
+  <line x1="210" y1="534" x2="248" y2="534" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Step B: Auth check -->
+  <rect x="250" y="506" width="130" height="56" rx="8" fill="#1a1a1e" stroke="#333" stroke-width="1" filter="url(#shadow)"/>
+  <text x="315" y="528" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🔒 Auth</text>
+  <text x="315" y="545" text-anchor="middle" fill="#888" font-size="9">Check user ID</text>
+  <text x="315" y="556" text-anchor="middle" fill="#555" font-size="8">against allowlist</text>
+
+  <!-- Arrow B→C -->
+  <line x1="380" y1="534" x2="418" y2="534" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Step C: Extract EXIF -->
+  <rect x="420" y="500" width="150" height="68" rx="8" fill="#1a1a1e" stroke="#333" stroke-width="1" filter="url(#shadow)"/>
+  <text x="495" y="524" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">📍 Extract EXIF</text>
+  <text x="495" y="540" text-anchor="middle" fill="#888" font-size="9">Read GPS coordinates</text>
+  <text x="495" y="554" text-anchor="middle" fill="#555" font-size="8">from image metadata</text>
+
+  <!-- Arrow C→D -->
+  <line x1="570" y1="534" x2="608" y2="534" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Step D: Geocode -->
+  <rect x="610" y="500" width="150" height="68" rx="8" fill="#1a1a1e" stroke="#333" stroke-width="1" filter="url(#shadow)"/>
+  <text x="685" y="524" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🌍 Geocode</text>
+  <text x="685" y="540" text-anchor="middle" fill="#888" font-size="9">Nominatim reverse lookup</text>
+  <text x="685" y="554" text-anchor="middle" fill="#555" font-size="8">Photon fallback if fails</text>
+
+  <!-- Arrow D→E -->
+  <line x1="760" y1="534" x2="798" y2="534" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Step E: Ask caption -->
+  <rect x="800" y="506" width="130" height="56" rx="8" fill="#1a1a1e" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="5,3" filter="url(#shadow)"/>
+  <text x="865" y="530" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="700">✏️ Caption</text>
+  <text x="865" y="547" text-anchor="middle" fill="#888" font-size="9">Bot asks user for</text>
+  <text x="865" y="558" text-anchor="middle" fill="#555" font-size="8">a photo title</text>
+
+  <!-- Arrow E → down to second row -->
+  <path d="M 865 562 L 865 598 Q 865 610 855 610 L 225 610 Q 212 610 212 622 L 212 640" stroke="#22c55e" stroke-width="1.5" fill="none" marker-end="url(#arr-green)"/>
+  <rect x="468" y="599" width="115" height="18" rx="9" fill="#0a0a0e" stroke="#22c55e" stroke-width="0.8"/>
+  <text x="526" y="612" text-anchor="middle" fill="#22c55e" font-size="9" font-weight="700">user replies title</text>
+
+  <!-- Step F: Optimize image -->
+  <rect x="140" y="642" width="150" height="68" rx="8" fill="#1a1a1e" stroke="#333" stroke-width="1" filter="url(#shadow)"/>
+  <text x="215" y="666" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🗜️ Optimize</text>
+  <text x="215" y="682" text-anchor="middle" fill="#888" font-size="9">Resize to 2400px max</text>
+  <text x="215" y="696" text-anchor="middle" fill="#555" font-size="8">JPEG 85% · progressive</text>
+
+  <!-- Arrow F→G -->
+  <line x1="290" y1="676" x2="328" y2="676" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Step G: Build git tree -->
+  <rect x="330" y="642" width="170" height="68" rx="8" fill="#1a1a1e" stroke="#333" stroke-width="1" filter="url(#shadow)"/>
+  <text x="415" y="666" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🌿 Git Tree</text>
+  <text x="415" y="682" text-anchor="middle" fill="#888" font-size="9">Image blob + JSON update</text>
+  <text x="415" y="696" text-anchor="middle" fill="#555" font-size="8">Single atomic commit</text>
+
+  <!-- Arrow G→H -->
+  <line x1="500" y1="676" x2="538" y2="676" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Step H: Push to GitHub -->
+  <rect x="540" y="642" width="160" height="68" rx="8" fill="#1a1a1e" stroke="#22c55e" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="620" y="666" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="700">🚀 Push to main</text>
+  <text x="620" y="682" text-anchor="middle" fill="#888" font-size="9">ref.edit(commit.sha)</text>
+  <text x="620" y="696" text-anchor="middle" fill="#555" font-size="8">sayann70.github.io</text>
+
+  <!-- Arrow H→I -->
+  <line x1="700" y1="676" x2="738" y2="676" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Step I: GitHub Pages deploy -->
+  <rect x="740" y="642" width="160" height="68" rx="8" fill="#22c55e" filter="url(#shadow)"/>
+  <text x="820" y="666" text-anchor="middle" fill="#000" font-size="11" font-weight="800">✅ Site Rebuilt</text>
+  <text x="820" y="682" text-anchor="middle" fill="#00000088" font-size="9" font-weight="600">GitHub Pages deploys</text>
+  <text x="820" y="696" text-anchor="middle" fill="#00000066" font-size="8">Live in ~60 seconds</text>
+
+  <!-- Connection: Deploy updates the gallery -->
+  <path d="M 820 642 L 820 430 Q 820 418 810 418 L 460 418 Q 448 418 448 406 L 448 335" stroke="#06b6d4" stroke-width="1.8" stroke-dasharray="7,4" fill="none" marker-end="url(#arr-cyan)"/>
+  <rect x="680" y="409" width="130" height="20" rx="10" fill="#0a0a0e" stroke="#06b6d4" stroke-width="0.8"/>
+  <text x="745" y="423" text-anchor="middle" fill="#06b6d4" font-size="9" font-weight="700">feeds into gallery</text>
+
+  <!-- gallery-data.json callout -->
+  <rect x="368" y="340" width="160" height="45" rx="6" fill="#0d1117" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="448" y="360" text-anchor="middle" fill="#06b6d4" font-size="11" font-weight="700">gallery-data.json</text>
+  <text x="448" y="376" text-anchor="middle" fill="#555" font-size="8">New entry prepended on every upload</text>
+
+  <!-- Optional: Channel post -->
+  <rect x="920" y="654" width="130" height="44" rx="8" fill="#1a1a1e" stroke="#33333380" stroke-width="1"/>
+  <text x="985" y="673" text-anchor="middle" fill="#888" font-size="9" font-weight="600">📢 Channel Post</text>
+  <text x="985" y="688" text-anchor="middle" fill="#555" font-size="8">(optional cross-post)</text>
+  <line x1="900" y1="676" x2="918" y2="676" stroke="#33333380" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arr-green)"/>
+
+  <!-- Step number labels for bot flow -->
+  <g font-size="8" font-weight="800" text-anchor="middle">
+    <circle cx="135" cy="492" r="8" fill="#22c55e20" stroke="#22c55e" stroke-width="0.8"/>
+    <text x="135" y="495" fill="#22c55e">A</text>
+    <circle cx="315" cy="498" r="8" fill="#22c55e20" stroke="#22c55e" stroke-width="0.8"/>
+    <text x="315" y="501" fill="#22c55e">B</text>
+    <circle cx="495" cy="492" r="8" fill="#22c55e20" stroke="#22c55e" stroke-width="0.8"/>
+    <text x="495" y="495" fill="#22c55e">C</text>
+    <circle cx="685" cy="492" r="8" fill="#22c55e20" stroke="#22c55e" stroke-width="0.8"/>
+    <text x="685" y="495" fill="#22c55e">D</text>
+    <circle cx="865" cy="498" r="8" fill="#22c55e20" stroke="#22c55e" stroke-width="0.8"/>
+    <text x="865" y="501" fill="#22c55e">E</text>
+    <circle cx="215" cy="634" r="8" fill="#22c55e20" stroke="#22c55e" stroke-width="0.8"/>
+    <text x="215" y="637" fill="#22c55e">F</text>
+    <circle cx="415" cy="634" r="8" fill="#22c55e20" stroke="#22c55e" stroke-width="0.8"/>
+    <text x="415" y="637" fill="#22c55e">G</text>
+    <circle cx="620" cy="634" r="8" fill="#22c55e20" stroke="#22c55e" stroke-width="0.8"/>
+    <text x="620" y="637" fill="#22c55e">H</text>
+    <circle cx="820" cy="634" r="8" fill="#22c55e20" stroke="#22c55e" stroke-width="0.8"/>
+    <text x="820" y="637" fill="#22c55e">I</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  LEGEND                                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <rect x="36" y="780" width="380" height="24" rx="12" fill="#0d1117" stroke="#ffffff10" stroke-width="1"/>
+  <line x1="50" y1="793" x2="66" y2="793" stroke="#facc15" stroke-width="2"/>
+  <text x="72" y="796" fill="#666" font-size="8">Visitor flow</text>
+  <line x1="130" y1="793" x2="146" y2="793" stroke="#a855f7" stroke-width="2"/>
+  <text x="152" y="796" fill="#666" font-size="8">Gallery flow</text>
+  <line x1="216" y1="793" x2="232" y2="793" stroke="#22c55e" stroke-width="2"/>
+  <text x="238" y="796" fill="#666" font-size="8">Bot pipeline</text>
+  <line x1="304" y1="793" x2="320" y2="793" stroke="#06b6d4" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="326" y="796" fill="#666" font-size="8">CMS loop</text>
+</svg>
