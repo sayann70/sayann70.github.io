@@ -122,7 +122,7 @@
   <rect x="368" y="270" width="160" height="60" rx="8" fill="#0d1117" stroke="#3b82f6" stroke-width="1.2" filter="url(#shadow)"/>
   <text x="448" y="293" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">📦 fetch() JSON</text>
   <text x="448" y="310" text-anchor="middle" fill="#888" font-size="9">Loads gallery-data.json</text>
-  <text x="448" y="323" text-anchor="middle" fill="#555" font-size="8">25 entries · url, title, location</text>
+  <text x="448" y="323" text-anchor="middle" fill="#555" font-size="8">· url, title, location</text>
 
   <!-- Arrow 7→8 -->
   <line x1="528" y1="300" x2="566" y2="300" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arr-purple)"/>
@@ -152,7 +152,7 @@
   <path d="M 648 330 L 648 365 Q 648 375 658 375 L 755 375" stroke="#3b82f650" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arr-blue)"/>
   <rect x="757" y="360" width="190" height="40" rx="6" fill="#0d1117" stroke="#3b82f640" stroke-width="1"/>
   <text x="852" y="378" text-anchor="middle" fill="#3b82f6" font-size="9" font-weight="600">assets/photography/</text>
-  <text x="852" y="392" text-anchor="middle" fill="#555" font-size="8">25 optimized JPEGs loaded via &lt;img&gt;</text>
+  <text x="852" y="392" text-anchor="middle" fill="#555" font-size="8">optimized JPEGs loaded via &lt;img&gt;</text>
 
   <!-- Step labels flow -->
   <g fill="#ffffff15" font-size="8" font-weight="800" text-anchor="middle">
