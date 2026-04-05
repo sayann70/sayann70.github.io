@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sayan Sarkar | Random</title>
 
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -44,29 +46,52 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Performance Optimized Noise (Base64 PNG) */
+        #shader-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
         .noise-overlay {
             position: fixed;
             inset: 0;
-            z-index: 50;
+            z-index: 1;
             pointer-events: none;
             opacity: 0.03;
             background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAA5OTkAAABMTExERERmZmYzMzMyMjJOUl6NAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfmCw0QKzdNlZN0AAAAQUlEQVQ4y2NgQAX8/Pz8/Py8tLQ07CwMDg4ODg4OjomJCTwMDAwMDAwMPDw8PAwM/Pz8/AwM7OzszAwMzMzMzAwMAJomWs4339+AAAAAAElFTkSuQmCC");
             background-repeat: repeat;
         }
 
+        .page-content {
+            position: relative;
+            z-index: 2;
+        }
+
         .masonry-wrapper {
             column-count: 1;
             column-gap: 2rem;
         }
-        @media (min-width: 768px) { .masonry-wrapper { column-count: 2; } }
-        @media (min-width: 1280px) { .masonry-wrapper { column-count: 3; } }
+
+        @media (min-width: 768px) {
+            .masonry-wrapper {
+                column-count: 2;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .masonry-wrapper {
+                column-count: 3;
+            }
+        }
 
         .masonry-item {
             break-inside: avoid;
             margin-bottom: 2rem;
             opacity: 0;
-            transform: translateZ(0); 
+            transform: translateZ(0);
             will-change: transform, opacity;
         }
 
@@ -91,62 +116,81 @@
             color: #737373;
             transition: color 0.2s ease;
         }
-        .nav-link:hover, .nav-link.active { color: white; }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+        }
+
         .nav-link::after {
             content: '';
             position: absolute;
-            bottom: -4px; left: 0; width: 0%; height: 1px;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 1px;
             background: #EAB308;
             transition: width 0.2s ease;
         }
-        .nav-link:hover::after { width: 100%; }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
 
         #lightbox {
-            background: rgba(0,0,0,0.96);
+            background: rgba(0, 0, 0, 0.96);
             will-change: opacity;
         }
     </style>
 </head>
+
 <body>
 
+    <canvas id="shader-canvas"></canvas>
     <div class="noise-overlay"></div>
 
-    <nav class="absolute top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center">
-        <a href="index.html" class="font-display text-lg font-bold tracking-tight text-white uppercase">
-            Sayan<span class="text-accent">.raw</span>
-        </a>
-        
-        <div class="hidden md:flex gap-8 font-body font-medium">
-            <span class="nav-link active text-accent">Random</span>
-            <a href="mailto:contact@sayan.com" class="nav-link">Contact</a>
-        </div>
-    </nav>
+    <div class="page-content">
+        <nav class="absolute top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center">
+            <a href="index.html" class="font-display text-lg font-bold tracking-tight text-white uppercase">
+                Sayan<span class="text-accent">.raw</span>
+            </a>
 
-    <header class="pt-48 pb-24 px-8 max-w-7xl">
-        <div class="overflow-hidden">
-            <h1 class="font-display text-5xl md:text-8xl font-bold tracking-tight text-white leading-[0.9] reveal-text uppercase opacity-0 translate-y-8">
-                Uncurated <br/> <span class="font-display text-white/40 font-normal">Moments</span>
-            </h1>
-        </div>
-        <div class="mt-10 overflow-hidden">
-            <p class="font-body text-neutral-400 max-w-md text-sm md:text-base leading-relaxed reveal-text opacity-0 translate-y-8">
-                A non-linear sequence of visual experiments. Capturing LIFE without an agenda.
-                <span class="text-accent block mt-4 text-xs font-bold tracking-widest">// UPDATED 2026</span>
-            </p>
-        </div>
-    </header>
+            <div class="hidden md:flex gap-8 font-body font-medium">
+                <span class="nav-link active text-accent">Random</span>
+                <a href="mailto:contact@sayan.com" class="nav-link">Contact</a>
+            </div>
+        </nav>
 
-    <main class="px-8 pb-32 w-full mx-auto min-h-screen">
-        <div id="loader" class="w-full h-40 flex items-center justify-center font-body text-xs text-neutral-600 animate-pulse uppercase tracking-widest">
-            Loading Assets...
-        </div>
-        <div id="gallery-container" class="masonry-wrapper"></div>
-    </main>
+        <header class="pt-48 pb-24 px-8 max-w-7xl">
+            <div class="overflow-hidden">
+                <h1
+                    class="font-display text-5xl md:text-8xl font-bold tracking-tight text-white leading-[0.9] reveal-text uppercase opacity-0 translate-y-8">
+                    Uncurated <br /> <span class="font-display text-white/40 font-normal">Moments</span>
+                </h1>
+            </div>
+            <div class="mt-10 overflow-hidden">
+                <p
+                    class="font-body text-neutral-400 max-w-md text-sm md:text-base leading-relaxed reveal-text opacity-0 translate-y-8">
+                    A non-linear sequence of visual experiments. Capturing LIFE without an agenda.
+                    <span class="text-accent block mt-4 text-xs font-bold tracking-widest">// UPDATED 2026</span>
+                </p>
+            </div>
+        </header>
 
-    <footer class="py-12 text-center text-neutral-700 text-xs font-body font-medium uppercase tracking-widest border-t border-white/5 mx-12">
-        <p>© Sayan Sarkar 2026.</p>
-        <p> Made With ❤️ & A Bit Of AI.Maybe? </p>
-    </footer>
+        <main class="px-8 pb-32 w-full mx-auto min-h-screen">
+            <div id="loader"
+                class="w-full h-40 flex items-center justify-center font-body text-xs text-neutral-600 animate-pulse uppercase tracking-widest">
+                Loading Assets...
+            </div>
+            <div id="gallery-container" class="masonry-wrapper"></div>
+        </main>
+
+        <footer
+            class="py-12 text-center text-neutral-700 text-xs font-body font-medium uppercase tracking-widest border-t border-white/5 mx-12">
+            <p>© Sayan Sarkar 2026.</p>
+            <p> Made With ❤️ & A Bit Of AI.Maybe? </p>
+        </footer>
+    </div>
 
     <div id="lightbox" class="fixed inset-0 z-[60] hidden opacity-0 flex items-center justify-center p-4">
         <button id="lb-close" class="absolute top-6 right-6 text-white/50 hover:text-white transition z-50 p-2">
@@ -154,11 +198,14 @@
         </button>
 
         <div class="relative max-w-7xl w-full flex flex-col items-center">
-            <img id="lb-img" src="" alt="Detail View" class="max-h-[85vh] w-auto object-contain shadow-2xl rounded-sm opacity-0">
-            
+            <img id="lb-img" src="" alt="Detail View"
+                class="max-h-[85vh] w-auto object-contain shadow-2xl rounded-sm opacity-0">
+
             <div id="lb-meta" class="mt-6 text-center opacity-0 translate-y-4">
-                <h3 id="lb-title" class="font-display text-2xl md:text-3xl text-white font-bold tracking-tight uppercase"></h3>
-                <div class="flex items-center justify-center gap-4 mt-3 text-xs text-neutral-400 font-body uppercase tracking-widest">
+                <h3 id="lb-title"
+                    class="font-display text-2xl md:text-3xl text-white font-bold tracking-tight uppercase"></h3>
+                <div
+                    class="flex items-center justify-center gap-4 mt-3 text-xs text-neutral-400 font-body uppercase tracking-widest">
                     <span id="lb-loc"></span>
                     <span class="w-1 h-1 bg-accent rounded-full"></span>
                     <span id="lb-date"></span>
@@ -166,6 +213,172 @@
             </div>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const canvas = document.getElementById('shader-canvas');
+            const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false });
+            if (!gl) return;
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio, 2);
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const vsSource = `
+                attribute vec2 a_position;
+                varying vec2 v_uv;
+                void main() {
+                    v_uv = a_position * 0.5 + 0.5;
+                    gl_Position = vec4(a_position, 0.0, 1.0);
+                }
+            `;
+
+            const fsSource = `
+                precision highp float;
+                varying vec2 v_uv;
+                uniform float u_time;
+                uniform vec2 u_resolution;
+
+                vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                vec4 permute(vec4 x) { return mod289(((x * 34.0) + 10.0) * x); }
+                vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+                float snoise(vec3 v) {
+                    const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+                    const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+                    vec3 i = floor(v + dot(v, C.yyy));
+                    vec3 x0 = v - i + dot(i, C.xxx);
+                    vec3 g = step(x0.yzx, x0.xyz);
+                    vec3 l = 1.0 - g;
+                    vec3 i1 = min(g.xyz, l.zxy);
+                    vec3 i2 = max(g.xyz, l.zxy);
+                    vec3 x1 = x0 - i1 + C.xxx;
+                    vec3 x2 = x0 - i2 + C.yyy;
+                    vec3 x3 = x0 - D.yyy;
+                    i = mod289(i);
+                    vec4 p = permute(permute(permute(
+                        i.z + vec4(0.0, i1.z, i2.z, 1.0))
+                        + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+                        + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+                    float n_ = 0.142857142857;
+                    vec3 ns = n_ * D.wyz - D.xzx;
+                    vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+                    vec4 x_ = floor(j * ns.z);
+                    vec4 y_ = floor(j - 7.0 * x_);
+                    vec4 x = x_ * ns.x + ns.yyyy;
+                    vec4 y = y_ * ns.x + ns.yyyy;
+                    vec4 h = 1.0 - abs(x) - abs(y);
+                    vec4 b0 = vec4(x.xy, y.xy);
+                    vec4 b1 = vec4(x.zw, y.zw);
+                    vec4 s0 = floor(b0) * 2.0 + 1.0;
+                    vec4 s1 = floor(b1) * 2.0 + 1.0;
+                    vec4 sh = -step(h, vec4(0.0));
+                    vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+                    vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+                    vec3 p0 = vec3(a0.xy, h.x);
+                    vec3 p1 = vec3(a0.zw, h.y);
+                    vec3 p2 = vec3(a1.xy, h.z);
+                    vec3 p3 = vec3(a1.zw, h.w);
+                    vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+                    p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+                    vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+                    m = m * m;
+                    return 42.0 * dot(m * m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+                }
+
+                void main() {
+                    vec2 uv = v_uv;
+                    float aspect = u_resolution.x / u_resolution.y;
+                    vec2 scaled = vec2(uv.x * aspect, uv.y);
+
+                    float t = u_time * 0.15;
+
+                    float n1 = snoise(vec3(scaled * 1.5, t));
+                    float n2 = snoise(vec3(scaled * 3.0 + 5.0, t * 1.3));
+                    float n3 = snoise(vec3(scaled * 0.8 - 3.0, t * 0.7));
+
+                    float flow = n1 * 0.5 + n2 * 0.3 + n3 * 0.2;
+
+                    vec3 col1 = vec3(0.0);
+                    vec3 col2 = vec3(0.106, 0.106, 0.106);
+                    vec3 col3 = vec3(0.2, 0.2, 0.2);
+                    vec3 col4 = vec3(0.85, 0.85, 0.85);
+
+                    float blend = flow * 0.5 + 0.5;
+                    vec3 color;
+                    if (blend < 0.33) {
+                        color = mix(col1, col2, blend / 0.33);
+                    } else if (blend < 0.66) {
+                        color = mix(col2, col3, (blend - 0.33) / 0.33);
+                    } else {
+                        color = mix(col3, col4, (blend - 0.66) / 0.34);
+                    }
+
+                    float warp = snoise(vec3(scaled * 2.0 + flow * 0.5, t * 0.5));
+                    color += warp * 0.08;
+
+                    float vignette = 1.0 - smoothstep(0.3, 1.1, length(uv - 0.5) * 1.4);
+                    color *= vignette;
+
+                    color = clamp(color, 0.0, 1.0);
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            function createShader(type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error(gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vs = createShader(gl.VERTEX_SHADER, vsSource);
+            const fs = createShader(gl.FRAGMENT_SHADER, fsSource);
+            const program = gl.createProgram();
+            gl.attachShader(program, vs);
+            gl.attachShader(program, fs);
+            gl.linkProgram(program);
+
+            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                console.error(gl.getProgramInfoLog(program));
+                return;
+            }
+
+            const posLoc = gl.getAttribLocation(program, 'a_position');
+            const timeLoc = gl.getUniformLocation(program, 'u_time');
+            const resLoc = gl.getUniformLocation(program, 'u_resolution');
+
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+            let startTime = performance.now();
+
+            function render() {
+                gl.useProgram(program);
+                gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+                gl.enableVertexAttribArray(posLoc);
+                gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+                gl.uniform1f(timeLoc, (performance.now() - startTime) * 0.001);
+                gl.uniform2f(resLoc, canvas.width, canvas.height);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            }
+            render();
+        })();
+    </script>
 
     <script>
         const state = {
@@ -189,11 +402,11 @@
             try {
                 const response = await fetch('gallery-data.json');
                 if (!response.ok) throw new Error("Failed to load");
-                
+
                 const data = await response.json();
                 state.photos = data;
-                
-                DOM.loader.remove(); 
+
+                DOM.loader.remove();
                 renderGallery(data);
             } catch (error) {
                 console.error(error);
@@ -244,7 +457,7 @@
                 ease: "power3.out"
             });
 
-            if(elements && elements.length > 0) {
+            if (elements && elements.length > 0) {
                 gsap.to(elements, {
                     opacity: 1,
                     y: 0,
@@ -264,7 +477,7 @@
             DOM.lbTitle.textContent = photo.title || "Untitled";
             DOM.lbLoc.textContent = photo.location || "Earth";
             DOM.lbDate.textContent = photo.timestamp || "Archived";
-            
+
             DOM.lightbox.classList.remove('hidden');
             state.isLightboxOpen = true;
             document.body.style.overflow = 'hidden';
@@ -273,8 +486,8 @@
             tl.to(DOM.lightbox, { opacity: 1, duration: 0.2 });
 
             DOM.lbImg.onload = () => {
-                tl.fromTo(DOM.lbImg, 
-                    { scale: 0.98, opacity: 0 }, 
+                tl.fromTo(DOM.lbImg,
+                    { scale: 0.98, opacity: 0 },
                     { scale: 1, opacity: 1, duration: 0.4, ease: "power2.out" }
                 );
             };
@@ -289,15 +502,15 @@
             const tl = gsap.timeline({
                 onComplete: () => {
                     DOM.lightbox.classList.add('hidden');
-                    DOM.lbImg.src = ''; 
+                    DOM.lbImg.src = '';
                     state.isLightboxOpen = false;
                     document.body.style.overflow = '';
                 }
             });
 
             tl.to(DOM.lbMeta, { opacity: 0, y: 5, duration: 0.15 })
-              .to(DOM.lbImg, { opacity: 0, scale: 0.98, duration: 0.15 }, "<")
-              .to(DOM.lightbox, { opacity: 0, duration: 0.2 });
+                .to(DOM.lbImg, { opacity: 0, scale: 0.98, duration: 0.15 }, "<")
+                .to(DOM.lightbox, { opacity: 0, duration: 0.2 });
         }
 
         DOM.grid.addEventListener('click', (e) => {
@@ -317,4 +530,5 @@
         window.addEventListener('load', initGallery);
     </script>
 </body>
+
 </html>
