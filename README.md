@@ -45,34 +45,14 @@ ofcsayan.in/
 └── assets/
     ├── favicon.ico
     ├── architecture.svg    Workflow diagram
-    └── photography/        Optimized JPEGs (25 photos, uploaded via bot)
+    └── photography/        Optimized JPEGs (uploaded via bot)
 ```
 
 ---
 
-
-| Variable | Required | Description |
-|---|:---:|---|
-| `TELEGRAM_TOKEN` | ✅ | Bot token from [@BotFather](https://t.me/BotFather) |
-| `GITHUB_TOKEN` | ✅ | Personal access token with `repo` scope |
-| `ALLOWED_USER_IDS` | ✅ | Comma-separated Telegram user IDs |
-| `TELEGRAM_CHANNEL_ID` | — | Channel ID to cross-post photos (optional) |
+### This architecture was heavily inspired by the Architecture of [ProjectGlyphMotion](https://github.com/ProjectGlyphMotion)
 
 ---
-
-## Tech Stack
-
-| Layer | Tools |
-|---|---|
-| **Styling** | Tailwind CSS (CDN) |
-| **Animations** | GSAP 3, ScrollTrigger |
-| **Icons** | Lucide |
-| **Typography** | Syne + Space Grotesk (Google Fonts) |
-| **Bot** | Python, pyTelegramBotAPI, PyGithub, Pillow, geopy |
-| **Hosting** | GitHub Pages — custom domain via Godaddy |
-
-
-
 <p align="center">
   <sub>© Sayan Sarkar 2026</sub>
 </p>
